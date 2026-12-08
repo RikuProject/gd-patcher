@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
             File output = new File(getExternalFilesDir(null), "patched_signed.apk");
             new Thread(() -> {
                 try {
-                    InputStream ks = getAssets().open("debug.p12");
+                    InputStream ks = getAssets().open("debug.jks");
                     ApkPatcher.patch(inputApk, output, url, ks, msg ->
                             runOnUiThread(() -> log(msg)));
                 } catch (Exception e) {
