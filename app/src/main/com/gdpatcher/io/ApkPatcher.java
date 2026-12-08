@@ -93,7 +93,7 @@ public class ApkPatcher {
     }
 
     private static void signApk(File in, File out, InputStream ksStream) throws Exception {
-        KeyStore ks = KeyStore.getInstance("PKCS12");
+        KeyStore ks = KeyStore.getInstance("JKS");
         ks.load(ksStream, "android".toCharArray());
         String alias = ks.aliases().nextElement();
         PrivateKey key = (PrivateKey) ks.getKey(alias, "android".toCharArray());
