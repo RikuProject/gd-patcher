@@ -12,13 +12,15 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           
-      # Явно указываем GitHub использовать твой локальный gradlew
-      - name: Grant execute permission for gradlew
-        run: chmod +x gradlew
+      # Принудительно скачиваем и используем Gradle 8.5
+      - name: Setup Gradle 8.5
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
 
-      # ВОТ ГЛАВНОЕ: запускаем именно ./gradlew (локальный), а не gradle (системный)
-      - name: Build with Gradle Wrapper
-        run: ./gradlew assembleDebug
+      # Запускаем сборку через скачанный Gradle (без ./gradlew)
+      - name: Build with Gradle
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
