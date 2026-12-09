@@ -1,17 +1,27 @@
 name: Build APK
 on: [push, workflow_dispatch]
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      
       - uses: actions/setup-java@v4
-        with: { java-version: '17', distribution: 'temurin' }
-      - name: Build
-        run: |
-          chmod +x gradlew 2>/dev/null || true
-          ./gradlew assembleDebug 2>/dev/null || gradle assembleDebug
-      - uses: actions/upload-artifact@v4
+        with: 
+          java-version: '17'
+          distribution: 'temurin'
+          
+      # Явно указываем GitHub использовать твой локальный gradlew
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      # ВОТ ГЛАВНОЕ: запускаем именно ./gradlew (локальный), а не gradle (системный)
+      - name: Build with Gradle Wrapper
+        run: ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: gd-patcher
           path: app/build/outputs/apk/debug/app-debug.apk
