@@ -13,21 +13,46 @@ public class MainActivity extends Activity {
     private TextView logView;
     private File inputApk;
 
-    @Override protected void onCreate(Bundle b) {
+    @Override 
+    protected void onCreate(Bundle b) {
         super.onCreate(b);
-        setContentView(R.layout.activity_main);
-        urlInput = findViewById(R.id.url_input);
-        logView = findViewById(R.id.log);
-        Button pick = findViewById(R.id.pick_button);
-        Button patch = findViewById(R.id.patch_button);
+        
+        // Создаем интерфейс вручную (без R)
+        LinearLayout layout = new LinearLayout(this);
+        layout.setOrientation(LinearLayout.VERTICAL);
+        layout.setPadding(24, 24, 24, 24);
 
-        pick.setOnClickListener(v -> {
+        Button pickBtn = new Button(this);
+        pickBtn.setText("Выбрать APK");
+        
+        urlInput = new EditText(this);
+        urlInput.setHint("новый домен (макс 17 симв)");
+        
+        Button patchBtn = new Button(this);
+        patchBtn.setText("Патчить и подписать");
+
+        logView = new TextView(this);
+        logView.setTextSize(12f);
+
+        layout.addView(pickBtn);
+        layout.addView(urlInput);
+        layout.addView(patchBtn);
+        
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(logView);
+        layout.addView(scroll, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        setContentView(layout); // Устанавливаем созданный layout
+
+        // Обработчики кнопок
+        pickBtn.setOnClickListener(v -> {
             Intent i = new Intent(Intent.ACTION_GET_CONTENT);
             i.setType("application/vnd.android.package-archive");
             startActivityForResult(i, PICK_APK);
         });
 
-        patch.setOnClickListener(v -> {
+        patchBtn.setOnClickListener(v -> {
             if (inputApk == null) { log("Сначала выберите APK"); return; }
             String url = urlInput.getText().toString().trim();
             if (url.isEmpty()) { log("Введите URL"); return; }
@@ -45,7 +70,8 @@ public class MainActivity extends Activity {
         });
     }
 
-    @Override protected void onActivityResult(int req, int res, Intent data) {
+    @Override 
+    protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == PICK_APK && res == RESULT_OK && data != null) {
             try {
@@ -61,4 +87,4 @@ public class MainActivity extends Activity {
     }
 
     private void log(String s) { logView.append(s + "\n"); }
-}
+            }
